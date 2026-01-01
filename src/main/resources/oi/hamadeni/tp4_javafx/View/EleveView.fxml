@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.net.URL?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="oi.hamadeni.tp4_javafx.Controller.EleveController"
+            prefHeight="750.0" prefWidth="1100.0">
+
+    <top>
+        <HBox spacing="10" style="-fx-background-color: #34495e; -fx-padding: 15;">
+            <Button text="← Retour" onAction="#handleRetour" styleClass="secondary-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Gestion des Étudiants" textFill="white" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.35">
+            <!-- Liste des étudiants -->
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <HBox spacing="10">
+                    <Button text="Nouvel Étudiant" onAction="#handleNouveau"
+                            styleClass="primary-button" prefWidth="150"/>
+                    <Button text="Supprimer" onAction="#handleSupprimer"
+                            styleClass="danger-button" fx:id="btnSupprimer" disable="true"/>
+                </HBox>
+
+                <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Matricule" fx:id="colMatricule" prefWidth="100"/>
+                        <TableColumn text="Nom" fx:id="colNom" prefWidth="100"/>
+                        <TableColumn text="Prénom" fx:id="colPrenom" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Formulaire -->
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="Détails de l'Étudiant" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Matricule :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtMatricule" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+
+                    <Label text="Nom :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNom" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250"/>
+
+                    <Label text="Prénom :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtPrenom" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250"/>
+
+                    <Label text="Email :" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtEmail" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250"/>
+
+                    <Label text="Filière :" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="comboFiliere" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="250"/>
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Enregistrer" onAction="#handleEnregistrer"
+                            styleClass="primary-button" fx:id="btnEnregistrer" disable="true"/>
+                    <Button text="Annuler" onAction="#handleAnnuler"
+                            styleClass="secondary-button" fx:id="btnAnnuler" disable="true"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Voir Dossier" onAction="#handleVoirDossier"
+                            fx:id="btnVoirDossier" disable="true"/>
+                </HBox>
+
+                <Separator/>
+
+                <Label text="Inscriptions aux Cours" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+
+                <HBox spacing="10">
+                    <Button text="Inscrire aux Cours" onAction="#handleInscrireCours"
+                            fx:id="btnInscrireCours" disable="true"/>
+                    <Button text="Désinscrire" onAction="#handleDesinscrireCours"
+                            fx:id="btnDesinscrireCours" disable="true"/>
+                </HBox>
+
+                <ListView fx:id="listViewCours" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <stylesheets>
+        <URL value="@styles.css"/>
+    </stylesheets>
+</BorderPane>

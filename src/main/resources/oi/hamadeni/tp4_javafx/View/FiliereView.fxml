@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.lang.String?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="oi.hamadeni.tp4_javafx.Controller.FiliereController"
+            prefHeight="700.0" prefWidth="1000.0">
+
+    <top>
+        <HBox spacing="10" style="-fx-background-color: #34495e; -fx-padding: 15;">
+            <Button text="← Retour" onAction="#handleRetour" styleClass="secondary-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Gestion des Filières" textFill="white" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.4">
+            <!-- Liste des filières -->
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <HBox spacing="10">
+                    <Button text="Nouvelle Filière" onAction="#handleNouveau"
+                            styleClass="primary-button" prefWidth="150"/>
+                    <Button text="Supprimer" onAction="#handleSupprimer"
+                            styleClass="danger-button" fx:id="btnSupprimer" disable="true"/>
+                </HBox>
+
+                <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Code" fx:id="colCode" prefWidth="80"/>
+                        <TableColumn text="Nom" fx:id="colNom" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Formulaire -->
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="Détails de la Filière" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Code :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtCode" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+
+                    <Label text="Nom :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNom" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+
+                    <Label text="Description :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextArea fx:id="txtDescription" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                              prefWidth="200" prefHeight="100"/>
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Enregistrer" onAction="#handleEnregistrer"
+                            styleClass="primary-button" fx:id="btnEnregistrer" disable="true"/>
+                    <Button text="Annuler" onAction="#handleAnnuler"
+                            styleClass="secondary-button" fx:id="btnAnnuler" disable="true"/>
+                </HBox>
+
+                <Separator/>
+
+                <Label text="Cours Associés" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+
+                <HBox spacing="10">
+                    <Button text="Ajouter Cours" onAction="#handleAjouterCours"
+                            fx:id="btnAjouterCours" disable="true"/>
+                    <Button text="Retirer Cours" onAction="#handleRetirerCours"
+                            fx:id="btnRetirerCours" disable="true"/>
+                </HBox>
+
+                <ListView fx:id="listViewCours" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <stylesheets>
+       <String fx:value="@styles.css"/>
+    </stylesheets>
+</BorderPane>
